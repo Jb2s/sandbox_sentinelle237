@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system — "Cameroun / Vert"
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base surfaces */
+    --background: 156 40% 96%;
+    --foreground: 166 35% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 166 35% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 166 35% 18%;
+
+    /* Brand colors */
+    --primary: 166 100% 24%; /* Cameroon green */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 166 100% 32%;
+    --primary-deep: 166 100% 18%;
+
+    --secondary: 156 35% 90%;
+    --secondary-foreground: 166 35% 18%;
+
+    --muted: 156 25% 93%;
+    --muted-foreground: 166 12% 38%;
+
+    --accent: 166 100% 24%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Highlight */
+    --highlight: 166 85% 44%;
+    --highlight-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 156 22% 84%;
+    --input: 156 22% 84%;
+    --ring: 166 100% 24%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(166 100% 24%) 0%,
+      hsl(166 100% 18%) 100%
+    );
+
+    --gradient-soft: linear-gradient(
+      180deg,
+      hsl(156 40% 96%) 0%,
+      hsl(156 35% 92%) 100%
+    );
+
+    --gradient-synthesis: linear-gradient(
+      135deg,
+      hsl(166 100% 18%) 0%,
+      hsl(166 100% 24%) 60%,
+      hsl(156 35% 90%) 100%
+    );
+
+    --gradient-radial: radial-gradient(
+      circle at 20% 0%,
+      hsl(166 100% 24% / 0.18),
+      transparent 50%
+    );
+
+    /* Shadows */
+    --shadow-soft:
+      0 1px 2px hsl(166 35% 18% / 0.04),
+      0 4px 12px hsl(166 35% 18% / 0.06);
+
+    --shadow-elegant:
+      0 10px 30px -10px hsl(166 35% 18% / 0.18);
+
+    --shadow-glow:
+      0 0 0 1px hsl(166 100% 24% / 0.15),
+      0 8px 24px -8px hsl(166 100% 24% / 0.28);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 166 35% 18%;
+
+    --sidebar-primary: 166 100% 24%;
+    --sidebar-primary-foreground: 0 0% 100%;
+
+    --sidebar-accent: 156 35% 92%;
+    --sidebar-accent-foreground: 166 35% 18%;
+
+    --sidebar-border: 156 22% 86%;
+    --sidebar-ring: 166 100% 24%;
+
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 166 35% 10%;
+    --foreground: 156 40% 96%;
+
+    --card: 166 35% 12%;
+    --card-foreground: 156 40% 96%;
+
+    --popover: 166 35% 12%;
+    --popover-foreground: 156 40% 96%;
+
+    --primary: 166 100% 32%;
+    --primary-foreground: 166 35% 10%;
+    --primary-glow: 166 100% 38%;
+    --primary-deep: 166 100% 18%;
+
+    --secondary: 166 25% 18%;
+    --secondary-foreground: 156 35% 90%;
+
+    --muted: 166 25% 18%;
+    --muted-foreground: 156 18% 72%;
+
+    --accent: 166 25% 18%;
+    --accent-foreground: 156 35% 90%;
+
+    --highlight: 166 85% 44%;
+    --highlight-foreground: 166 35% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 166 22% 20%;
+    --input: 166 22% 20%;
+    --ring: 166 100% 32%;
+
+    --sidebar-background: 166 35% 12%;
+    --sidebar-foreground: 156 40% 96%;
+
+    --sidebar-primary: 166 100% 32%;
+    --sidebar-primary-foreground: 166 35% 10%;
+
+    --sidebar-accent: 166 25% 18%;
+    --sidebar-accent-foreground: 156 35% 90%;
+
+    --sidebar-border: 166 22% 20%;
+    --sidebar-ring: 166 100% 32%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-soft {
+    background: var(--gradient-soft);
+  }
+
+  .bg-gradient-synthesis {
+    background: var(--gradient-synthesis);
+  }
+
+  .bg-gradient-radial {
+    background: var(--gradient-radial);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}

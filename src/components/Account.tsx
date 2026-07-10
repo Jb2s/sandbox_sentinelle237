@@ -1,233 +1,334 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-import { Button } from "@/components/ui/button";
-
-import { toast } from "sonner";
-
-import {
-  LogOut,
-  Mail,
-  KeyRound,
-  X,
-} from "lucide-react";
-
+import { X } from "lucide-react";
 import useAuthStore from "@/store/useAuthStore";
 import useLogoutSidebarStore from "@/store/useLogoutSidebarStore";
-
+import { toast } from "sonner";
 import { tokenStorage } from "@/utils/token";
 
 export function LogoutSidebar() {
+  const [loadingMock, setLoadingMock] = useState(false);
+  const [showEmailForm, setShowEmailForm] = useState(false);
+  const [showPasswordForm, setShowPasswordForm] = useState(false);
+
+  const [newEmail, setNewEmail] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [message, setMessage] = useState("");
+
   const navigate = useNavigate();
 
-  // AUTH STORE
-  const user = useAuthStore(
-    (state) => state.user
-  );
+  const user = useAuthStore((state) => state.user);
+  const logout = useAuthStore((state) => state.logout);
 
-  const logout = useAuthStore(
-    (state) => state.logout
-  );
+  const logoutBarStatus = useLogoutSidebarStore((state) => state.logoutBarStatus);
+  const closeLogoutBar = useLogoutSidebarStore((state) => state.closeLogoutBar);
 
-  // SIDEBAR STORE
-  const logoutBarStatus =
-    useLogoutSidebarStore(
-      (state) => state.logoutBarStatus
-    );
+  const [signingOut, setSigningOut] = useState(false);
 
-  const closeLogoutBar =
-    useLogoutSidebarStore(
-      (state) => state.closeLogoutBar
-    );
+  const email = user?.email ?? "";
 
-  // STATE
-  const [signingOut, setSigningOut] =
-    useState(false);
+  const handleChangeEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoadingMock(true);
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    setNewEmail("");
+    setShowEmailForm(false);
+    setMessage("Email modifié avec succès.");
+    setLoadingMock(false);
+  };
 
-  const email = user?.email ?? null;
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoadingMock(true);
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    setCurrentPassword("");
+    setNewPassword("");
+    setShowPasswordForm(false);
+    setMessage("Mot de passe modifié avec succès.");
+    setLoadingMock(false);
+  };
 
-  // LOGOUT
+  const handleConfigure2FA = () => {
+    navigate("/parametres/methode-connexion");
+  };
+
+  const handleLogoutAllDevices = () => {
+    setMessage("Toutes les autres sessions ont été déconnectées.");
+  };
+
+  const handleDeleteAccount = () => {
+    setMessage("Suppression du compte simulée.");
+  };
+
   const handleSignOut = async () => {
     setSigningOut(true);
-
-    // REMOVE TOKEN
     tokenStorage.remove();
-
-    // CLEAR USER
     logout();
-
-    toast.success(
-      "Déconnexion réussie"
-    );
-
+    toast.success("Déconnexion réussie");
     closeLogoutBar();
-
-    navigate("/connexion", {
-      replace: true,
-    });
-
+    navigate("/connexion", { replace: true });
     setSigningOut(false);
   };
 
+  if (!logoutBarStatus) return null;
+
   return (
     <>
-      {/* OVERLAY */}
-      {logoutBarStatus && (
-        <div
-          className="
-            fixed inset-0
-            bg-black/40
-            backdrop-blur-sm
-            z-40
-          "
-          onClick={closeLogoutBar}
-        />
-      )}
-
-      {/* SIDEBAR */}
       <div
-        className={`
-          fixed top-0 right-0
-          h-screen w-[460px]
-          bg-background
-          border-l border-border
-          shadow-2xl
-          z-50
-          transition-transform duration-300
-          p-6
-          flex flex-col
-          ${
-            logoutBarStatus
-              ? "translate-x-0"
-              : "translate-x-full"
-          }
-        `}
-      >
-        {/* HEADER */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h2 className="font-semibold text-lg">
-              Mon compte
-            </h2>
+        className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
+        onClick={closeLogoutBar}
+      />
 
-            <p className="text-sm text-muted-foreground mt-1">
-              Gérez votre session
-            </p>
-          </div>
+      <aside className="fixed right-0 top-0 z-50 flex h-screen w-full max-w-6xl flex-col overflow-y-auto border-l border-border bg-background shadow-2xl transition-transform duration-300">
+        <div className="flex items-center justify-between border-b border-border px-6 py-4">
+          <h2 className="text-lg font-bold text-foreground">
+            Mon profil / Sécurité du compte
+          </h2>
 
-          {/* CLOSE */}
           <button
             onClick={closeLogoutBar}
-            className="
-              w-9 h-9 rounded-lg
-              hover:bg-muted
-              flex items-center justify-center
-              transition
-            "
+            className="rounded-md p-2 text-muted-foreground hover:bg-muted"
+            aria-label="Fermer"
           >
-            <X className="w-5 h-5" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* CARD */}
-        <div className="rounded-3xl border border-border bg-card shadow-soft overflow-hidden">
-          
-          {/* TOP */}
-          <div className="bg-gradient-primary px-6 py-8">
-            <div className="flex items-center gap-4">
+        <div className="min-h-screen px-4 py-12">
+          <div className="mx-auto max-w-4xl overflow-hidden rounded-xl border border-border bg-card shadow-elegant">
+            <div className="p-8 sm:p-6 lg:p-8">
+              <section className="mb-8">
+                <h3 className="mb-2 text-md font-semibold text-foreground">
+                  Email / Mot de passe
+                </h3>
+                <hr className="mb-4 border-border" />
 
-              {/* AVATAR */}
-              <div className="w-16 h-16 rounded-2xl bg-primary-foreground/15 backdrop-blur flex items-center justify-center text-primary-foreground font-bold text-2xl">
-                {email?.[0]?.toUpperCase() ??
-                  "U"}
-              </div>
-
-              <div>
-                <h2 className="font-display font-bold text-xl text-primary-foreground">
-                  {email
-                    ? email.split("@")[0]
-                    : "Utilisateur"}
-                </h2>
-
-                <p className="text-sm text-primary-foreground/80 mt-0.5">
-                  {email ?? "—"}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* CONTENT */}
-          <div className="p-6 space-y-6">
-
-            {/* EMAIL */}
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-muted/50">
-              <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground">
-                <Mail className="w-4 h-4" />
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Email
-                </p>
-
-                <p className="text-sm font-medium text-foreground truncate">
-                  {email ?? "—"}
-                </p>
-              </div>
-            </div>
-
-            {/* LOGIN METHOD */}
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-muted/50">
-              <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground">
-                <KeyRound className="w-4 h-4" />
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Méthode de connexion
-                </p>
-
-                <p className="text-sm font-medium text-foreground">
-                  Email & Mot de passe
-                </p>
-              </div>
-            </div>
-
-            <div className="h-px bg-border" />
-
-            {/* LOGOUT */}
-            <div className="space-y-3">
-              <h3 className="text-sm font-semibold text-destructive">
-                Zone de danger
-              </h3>
-
-              <p className="text-sm text-muted-foreground">
-                Déconnectez-vous de votre
-                compte sur cet appareil.
-              </p>
-
-              <Button
-                variant="destructive"
-                className="w-full gap-2"
-                onClick={handleSignOut}
-                disabled={signingOut}
-              >
-                {signingOut ? (
-                  <>
-                    <LogOut className="w-4 h-4 animate-spin" />
-                    Déconnexion…
-                  </>
-                ) : (
-                  <>
-                    <LogOut className="w-4 h-4" />
-                    Se déconnecter
-                  </>
+                {message && (
+                  <div className="mb-6 rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground shadow-soft">
+                    {message}
+                  </div>
                 )}
-              </Button>
+
+                <div className="space-y-6">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="max-w-md flex-1">
+                      <label className="mb-2 block text-sm font-medium text-foreground">
+                        Email
+                      </label>
+                      <input
+                        type="email"
+                        disabled
+                        value={email}
+                        className="w-full cursor-not-allowed rounded-md border border-border bg-muted px-3 py-2.5 text-sm text-muted-foreground"
+                      />
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        setShowEmailForm((v) => !v);
+                        setShowPasswordForm(false);
+                        setMessage("");
+                      }}
+                      className="whitespace-nowrap rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
+                    >
+                      Modifier l’email
+                    </button>
+                  </div>
+
+                  {showEmailForm && (
+                    <form
+                      onSubmit={handleChangeEmail}
+                      className="rounded-xl border border-border bg-background p-4 shadow-soft"
+                    >
+                      <label className="mb-2 block text-sm font-medium text-foreground">
+                        Nouvel email
+                      </label>
+                      <input
+                        type="email"
+                        value={newEmail}
+                        onChange={(e) => setNewEmail(e.target.value)}
+                        placeholder="ex: nom@email.com"
+                        className="w-full rounded-md border border-border bg-card px-3 py-2.5 text-xs text-foreground outline-none"
+                      />
+
+                      <div className="mt-4 flex justify-end gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setShowEmailForm(false)}
+                          className="rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground"
+                        >
+                          Annuler
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={loadingMock}
+                          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
+                        >
+                          {loadingMock ? "Enregistrement..." : "Enregistrer"}
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="max-w-md flex-1">
+                      <label className="mb-2 block text-sm font-medium text-foreground">
+                        Mot de passe
+                      </label>
+                      <input
+                        type="password"
+                        disabled
+                        defaultValue="**********"
+                        className="w-full cursor-not-allowed rounded-md border border-border bg-muted px-3 py-2.5 text-sm tracking-widest text-muted-foreground"
+                      />
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        setShowPasswordForm((v) => !v);
+                        setShowEmailForm(false);
+                        setMessage("");
+                      }}
+                      className="whitespace-nowrap rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
+                    >
+                      Modifier le mot de passe
+                    </button>
+                  </div>
+
+                  {showPasswordForm && (
+                    <form
+                      onSubmit={handleChangePassword}
+                      className="rounded-xl border border-border bg-background p-4 shadow-soft"
+                    >
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label className="mb-2 block text-sm font-medium text-foreground">
+                            Mot de passe actuel
+                          </label>
+                          <input
+                            type="password"
+                            value={currentPassword}
+                            onChange={(e) => setCurrentPassword(e.target.value)}
+                            className="w-full rounded-md border border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="mb-2 block text-sm font-medium text-foreground">
+                            Nouveau mot de passe
+                          </label>
+                          <input
+                            type="password"
+                            value={newPassword}
+                            onChange={(e) => setNewPassword(e.target.value)}
+                            className="w-full rounded-md border border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="mt-4 flex justify-end gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setShowPasswordForm(false)}
+                          className="rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground"
+                        >
+                          Annuler
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={loadingMock}
+                          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
+                        >
+                          {loadingMock ? "Enregistrement..." : "Enregistrer"}
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
+                  <div className="flex items-center justify-between rounded-xl border border-border bg-background p-5">
+                    <div>
+                      <h3 className="font-medium text-foreground">
+                        Authentification à deux facteurs
+                      </h3>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Renforce la sécurité du compte en activant une deuxième méthode d’authentification.
+                      </p>
+                      <div className="mt-3">
+                        <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                          Non activée
+                        </span>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={handleConfigure2FA}
+                      className="rounded-lg bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
+                    >
+                      Configurer
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h3 className="mb-2 text-md font-semibold text-foreground">
+                  Accès support
+                </h3>
+                <hr className="mb-4 border-border" />
+
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <h4 className="mb-1 text-sm font-medium text-foreground">
+                        Déconnexion de tous les appareils
+                      </h4>
+                      <p className="text-xs text-muted-foreground">
+                        Déconnecte toutes les autres sessions actives sur les autres appareils.
+                      </p>
+                    </div>
+
+                    <button
+                      onClick={handleLogoutAllDevices}
+                      className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                    >
+                      Déconnecter
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <h4 className="mb-1 text-sm font-medium text-destructive">
+                        Supprimer mon compte
+                      </h4>
+                      <p className="text-xs text-muted-foreground">
+                        Supprime définitivement le compte et retire l’accès à tous les espaces de travail.
+                      </p>
+                    </div>
+
+                    <button
+                      onClick={handleDeleteAccount}
+                      className="rounded-md bg-destructive px-4 py-2 text-sm font-medium text-destructive-foreground hover:opacity-90"
+                    >
+                      Supprimer
+                    </button>
+                  </div>
+
+                  <div className="pt-2">
+                    <button
+                      onClick={handleSignOut}
+                      disabled={signingOut}
+                      className="rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-muted disabled:opacity-60"
+                    >
+                      {signingOut ? "Déconnexion..." : "Se déconnecter"}
+                    </button>
+                  </div>
+                </div>
+              </section>
             </div>
           </div>
         </div>
-      </div>
+      </aside>
     </>
   );
 }

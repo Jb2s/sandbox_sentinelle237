@@ -148,7 +148,7 @@ export default function TwoFactorSetupPage() {
     return (
       <div
         className={[
-          "flex h-8 w-8 items-center justify-center rounded-full border text-xs font-semibold transition-smooth sm:h-9 sm:w-9 sm:text-xs",
+          "flex h-8 w-8 items-center justify-center rounded-full border font-semibold transition-smooth sm:h-8 sm:w-8 sm:text-xs",
           active
             ? "border-primary bg-primary text-primary-foreground shadow-glow"
             : done
@@ -162,16 +162,21 @@ export default function TwoFactorSetupPage() {
   };
 
   return (
+    
     <div className="min-h-screen bg-gradient-soft px-4 py-8 text-foreground sm:px-6 sm:py-10">
         {step === 3 && <Confetti />}
-
       <div className="mx-auto max-w-4xl">
-        <h1 className="text-center text-2xl font-medium tracking-tight text-foreground sm:text-2xl">
-          {step === 3
-            ? "Authentification à deux facteurs"
-            : "Activer l’authentification à deux facteurs"}
-        </h1>
-
+        <div className="flex flex-row items-center justify-center gap-3">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-l flex items-center justify-center shadow-glow">
+                    <img
+                      src="/logo fl.png"
+                      alt="Sentinelle 237"
+                      className="w-6 h-6"
+                    />
+                  </div>  <h1 className="font-display text-2xl font-medium tracking-tight text-foreground sm:text-2xl">
+            {step === 3 ? "Authentification à deux facteurs" : "Activer l'authentification à deux facteurs"}
+          </h1>
+        </div>
         <div className="mt-5 flex items-center justify-center">
           <div className="flex items-center gap-2 sm:gap-3">
             <StepDot n={1} />
@@ -182,8 +187,7 @@ export default function TwoFactorSetupPage() {
           </div>
         </div>
 
-        <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-elegant sm:p-7">
-
+        <div className="relative mx-auto mt-8 max-w-2xl overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-elegant sm:p-7">
           {step === 1 && (
             <>
               <h2 className="text-lg font-semibold text-foreground sm:text-lg">
@@ -191,7 +195,7 @@ export default function TwoFactorSetupPage() {
               </h2>
 
               <p className="mt-3 text-xs leading-6 text-muted-foreground">
-                Installez une application d’authentification, telle qu{" "}
+                Installez une application d’authentification, telle qu'{" "}
                 <a href="#" className="font-medium text-primary underline">Authy </a>,{" "}
                 <a href="#" className="font-medium text-primary underline">1Password</a>,{" "}
                 <a href="#" className="font-medium text-primary underline">Google Authenticator</a>{" "}
@@ -205,8 +209,8 @@ export default function TwoFactorSetupPage() {
                 <a href="#" className="text-primary underline">consultez notre guide sur l’authentification à deux facteurs (2FA)</a>.
               </p>
 
-              <div className="mt-5 inline-flex rounded-xl border border-border bg-background p-3 shadow-soft">
-                <div className="flex h-36 w-36 items-center justify-center rounded-lg bg-white">
+              <div className="mt-5 inline-flex rounded-sm border border-border bg-background p-3 shadow-soft">
+                <div className="flex h-36 w-36 items-center justify-center rounded-none bg-white">
                   <img
                     src="/qr-code-scanner-sentinelle"
                     alt="QR code"
@@ -229,7 +233,7 @@ export default function TwoFactorSetupPage() {
                 <Input
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
-                  placeholder="XXXXXX"
+                  placeholder="— — — — — —"
                   className="mt-2 w-48 border-input bg-background text-sm"
                   maxLength={6}
                   inputMode="numeric"

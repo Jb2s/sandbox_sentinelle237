@@ -239,11 +239,15 @@ export default function AuthPage({
     }
   };
 
+// const handleSubmit = () => {
+//   navigate("/", { replace: true });
+// };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-soft p-4 sm:p-6">
       <div className="absolute inset-0 bg-gradient-radial pointer-events-none" />
 
-      <div className="relative w-full max-w-md">
+      <div className="relative w-full max-w-xl">
         <div
           className="flex items-center justify-center gap-2 mb-8 group"
         >
@@ -289,17 +293,28 @@ export default function AuthPage({
             }
             className="w-full"
           >
-              <TabsList className="grid w-full grid-cols-2 mb-6 rounded-lg bg-muted p-1">
+              <TabsList className="relative grid w-full grid-cols-2 mb-6 rounded-lg bg-muted p-1">
+                {/* Pastille glissante, positionnée derrière le texte des onglets */}
+                <div
+                  className="absolute left-1 top-1 bottom-1 rounded-md bg-background shadow-md transition-transform duration-300 ease-in-out"
+                  style={{
+                    width: "calc(50% - 0.25rem)",
+                    transform: mode === "signup" ? "translateX(100%)" : "translateX(0%)",
+                  }}
+                />
+
                 <TabsTrigger
                   value="login"
                   className="
+                    relative z-10
                     rounded-md
-                    transition-all
+                    bg-transparent
+                    transition-colors
                     duration-300
-                    ease-in-out
-                    data-[state=active]:bg-background
-                    data-[state=active]:shadow-md
-                    data-[state=active]:scale-[1.02]
+                    data-[state=active]:bg-transparent
+                    data-[state=active]:shadow-none
+                    data-[state=active]:text-foreground
+                    data-[state=inactive]:text-muted-foreground
                   "
                 >
                   Connexion
@@ -308,13 +323,15 @@ export default function AuthPage({
                 <TabsTrigger
                   value="signup"
                   className="
+                    relative z-10
                     rounded-md
-                    transition-all
+                    bg-transparent
+                    transition-colors
                     duration-300
-                    ease-in-out
-                    data-[state=active]:bg-background
-                    data-[state=active]:shadow-md
-                    data-[state=active]:scale-[1.02]
+                    data-[state=active]:bg-transparent
+                    data-[state=active]:shadow-none
+                    data-[state=active]:text-foreground
+                    data-[state=inactive]:text-muted-foreground
                   "
                 >
                   Inscription
